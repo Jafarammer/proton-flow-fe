@@ -1,4 +1,4 @@
-import { Card, Typography, Divider } from "antd";
+import { Card, Typography } from "antd";
 import type { INodeGroups } from "../types/components";
 import "./styles/panel.scss";
 
@@ -8,18 +8,20 @@ interface PanelProps {
   data: INodeGroups[];
   selected: string;
   onSelected: (id: string) => void;
+  onOpenDrawer: (type: string, label: string) => void;
 }
 
-const Panel = ({ data, selected, onSelected }: PanelProps) => {
+const Panel = ({ data, selected, onSelected, onOpenDrawer }: PanelProps) => {
   return (
-    <Card className="panel">
-      <Title level={4} className="title">
-        Components
-      </Title>
-      <Text type="secondary" className="text">
-        Drag and drop to canvas
-      </Text>
-      <Divider size="large" />
+    <div className="panel">
+      <div className="header-panel">
+        <Title level={4} className="title">
+          Components
+        </Title>
+        <Text type="secondary" className="text">
+          Drag and drop to canvas
+        </Text>
+      </div>
 
       {data.map((group) => (
         <div className="node-group" key={group.title}>
@@ -34,7 +36,10 @@ const Panel = ({ data, selected, onSelected }: PanelProps) => {
                   key={item.id}
                   size="small"
                   className={`node-list-card ${isSelected ? "selected" : ""}`}
-                  onClick={() => onSelected(item.id)}>
+                  onClick={() => {
+                    onSelected(item.id);
+                    onOpenDrawer(item.type, item.label);
+                  }}>
                   <div className="node-list-content">
                     <div className="node-list-icon">
                       <Icon />
@@ -47,7 +52,7 @@ const Panel = ({ data, selected, onSelected }: PanelProps) => {
           </div>
         </div>
       ))}
-    </Card>
+    </div>
   );
 };
 
