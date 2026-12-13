@@ -37,3 +37,15 @@ export interface ITriggerList {
   description: string;
   icon: IconType;
 }
+
+export interface INodeItems {
+  id: string;
+  label: string;
+  type: string;
+  icon: IconType;
+}
+
+export interface INodeGroups {
+  title: string;
+  items: INodeItems[];
+}

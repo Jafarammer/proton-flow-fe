@@ -22,6 +22,7 @@ const useCreateWorkflow = () => {
   // function
   const onSubmit = (): void => {
     formik.submitForm();
+    navigate('/workflows/builder')
   };
   const onCancel = (): void => {
     navigate("/workflows");

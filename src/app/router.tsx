@@ -5,6 +5,7 @@ import MainLayout from "../layouts/appLayout/MainLayout";
 import Overview from "../features/dashboard/pages/Overview";
 import WorkFlowListPage from "../features/workflows/pages/WorkFlowListPage";
 import CreateWorkflowPage from "../features/workflows/pages/CreateWorkflowPage";
+import WorkFlowBuilder from "../features/workflows/pages/WorkFlowBuilder";
 import TemplateListPage from "../features/templates/pages/TemplateListPage";
 import TemplatePreviewPage from "../features/templates/pages/TemplatePreviewPage";
 import IntegrationListPage from "../features/integrations/pages/IntegrationListPage";
@@ -60,6 +61,10 @@ export const router = createBrowserRouter([
             path: "create",
             element: <CreateWorkflowPage />,
           },
+          {
+            path: 'builder',
+            element: <WorkFlowBuilder/>
+          }
         ],
       },
 

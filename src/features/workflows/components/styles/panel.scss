@@ -1,0 +1,90 @@
+@use "../../../../styles/abstracts/colors" as *;
+
+.panel {
+  width: 200px;
+  height: calc(100vh - 146px);
+  background: $background-layout;
+  transform: translateY(-2px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid $border;
+
+  .ant-card-body {
+    padding: 0;
+  }
+
+  .title {
+    line-height: 0.5px;
+    margin-left: 12px;
+  }
+
+  .text {
+    font-size: 12px;
+    margin-left: 12px;
+  }
+
+  .node-group {
+    margin-left: 6px;
+    margin-right: 6px;
+    margin-bottom: 18px;
+
+    .group-title {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: $primary;
+      margin-bottom: 8px;
+    }
+
+    .node-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .selected {
+      color: $primary;
+      background: $primary-bg;
+      border-color: $primary;
+    }
+
+    .node-list-card {
+      cursor: pointer;
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid $border;
+      transition: all 0.2s ease;
+      padding: 4px;
+
+      &:hover {
+        color: $primary;
+        background: $primary-bg;
+        border-color: $primary;
+      }
+
+      .node-list-content {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .node-list-icon {
+          width: 32px;
+          height: 32px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          color: $primary;
+          background: $primary-bg;
+          border-radius: 8px;
+        }
+
+        .node-label-list {
+          font-size: 10px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}

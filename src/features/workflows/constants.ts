@@ -1,12 +1,22 @@
 import type { MenuProps } from "antd";
 import { LuFilePlus2, LuLayers3 } from "react-icons/lu";
-import { MdOutlineWebhook, MdSchedule } from "react-icons/md";
+import {
+  MdOutlineWebhook,
+  MdSchedule,
+  MdWebhook,
+  MdOutlineSchedule,
+} from "react-icons/md";
 import { PiHandTapBold } from "react-icons/pi";
+import { RiAiGenerateText } from "react-icons/ri";
+import { BsTranslate } from "react-icons/bs";
+import { TbAnalyzeFilled } from "react-icons/tb";
+import { TiFlowChildren } from "react-icons/ti";
 import type {
   DropdownOption,
   IWorkflowData,
   IStartingPointList,
   ITriggerList,
+  INodeGroups,
 } from "./types/components";
 
 export const workflowStatusOptions: DropdownOption[] = [
@@ -124,5 +134,59 @@ export const triggerList: ITriggerList[] = [
     title: "Manual",
     description: "Run the workflow manually from the workflow builder.",
     icon: PiHandTapBold,
+  },
+];
+
+export const nodeGroups: INodeGroups[] = [
+  {
+    title: "TRIGGERS",
+    items: [
+      {
+        id: "webhook",
+        label: "Webhook",
+        type: "webhook",
+        icon: MdWebhook,
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        type: "schedule",
+        icon: MdOutlineSchedule,
+      },
+    ],
+  },
+  {
+    title: "AI Model",
+    items: [
+      {
+        id: "generateText",
+        label: "Generate Text",
+        type: "generateText",
+        icon: RiAiGenerateText,
+      },
+      {
+        id: "translate",
+        label: "Translate",
+        type: "translate",
+        icon: BsTranslate,
+      },
+      {
+        id: "analyzeSentiment",
+        label: "Analyze Sentiment",
+        type: "analyzeSentiment",
+        icon: TbAnalyzeFilled,
+      },
+    ],
+  },
+  {
+    title: "Logic and Flow",
+    items: [
+      {
+        id: "conditional",
+        label: "Conditional",
+        type: "conditional",
+        icon: TiFlowChildren,
+      },
+    ],
   },
 ];
